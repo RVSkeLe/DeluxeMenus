@@ -27,7 +27,12 @@ public class NamedHeadHook extends Listener implements ItemHook, SimpleCache {
         }
 
         try {
-            return cache.computeIfAbsent(arguments[0], value -> SkullUtils.getSkullByName(plugin, value)).clone();
+            String key = arguments[0];
+
+            ItemStack skull = SkullUtils.getSkullByName(plugin, key);
+            ItemStack cached = cache.computeIfAbsent(key, k -> skull);
+
+            return cached.clone();
         } catch (Exception exception) {
             plugin.printStacktrace(
                     "Something went wrong while trying to get a head by name" +
